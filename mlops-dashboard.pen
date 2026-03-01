@@ -1,0 +1,420 @@
+Design a complete MLOps Experiment Tracking & Model Registry dashboard 
+application called "MLFlow Hub". Design all screens on this single canvas, 
+laid out side by side so I can see the full application.
+
+=== DESIGN SYSTEM ===
+
+Color palette:
+- Background: #0A0A0F (deep dark)
+- Surface cards: #12121A with 60% opacity and backdrop blur
+- Primary accent: #6366F1 (indigo)
+- Success/Production: #10B981 (emerald green)
+- Warning/Staging: #F59E0B (amber)
+- Info/Development: #3B82F6 (blue)
+- Danger/Rejected: #EF4444 (red)
+- Text primary: #F8FAFC
+- Text secondary: #94A3B8
+- Border: #1E293B
+
+Typography: Inter font family
+- H1: 32px Bold, tracking tight
+- H2: 24px Semibold
+- H3: 18px Semibold
+- Body: 14px Regular
+- Caption: 12px Regular, text-secondary color
+
+Corner radius: 12px for cards, 8px for buttons and inputs, 
+full rounded for avatars and badges.
+Spacing: 4px base unit.
+Card style: glassmorphism with subtle border, backdrop-blur-xl, 
+slight gradient overlay from top-left.
+
+Components to include on canvas:
+- KPI stat card (colored icon circle, label, large value, 
+  trend arrow with percentage)
+- Status badges: "Development" (blue), "Staging" (amber), 
+  "Production" (green), "Archived" (gray)
+- Framework badges: "PyTorch" (orange), "sklearn" (blue), 
+  "TensorFlow" (yellow)
+- Primary button (indigo), Secondary button (outlined), 
+  Ghost button, Danger button (red)
+- Input field with floating label
+- Search bar with icon
+- Data table row with hover state
+- Model card for kanban view
+- Approval action card
+- Notification dot badge
+- Avatar with status indicator
+- Tab bar component
+- Dropdown select
+- Date range picker
+- Tag/chip (removable)
+- Toast notification (success, error, info)
+- Modal dialog shell
+- Empty state with illustration placeholder
+
+=== SCREEN 1: SIDEBAR NAVIGATION ===
+
+Vertical sidebar, 260px wide.
+Background: #0A0A0F with subtle right border #1E293B.
+
+Top:
+- App logo: small indigo cube icon next to "MLFlow Hub" in bold white
+- Tagline below: "Experiment Tracking & Registry" in text-secondary, 12px
+
+Nav items (each has outlined icon on left, label on right):
+1. Dashboard (grid-2x2 icon) - ACTIVE STATE: indigo left border, 
+   slightly lighter bg, indigo text
+2. Experiments (flask icon)
+3. Model Registry (package icon)
+4. Comparisons (columns icon)
+5. Approvals (check-circle icon) - red notification dot showing "3"
+6. Settings (gear icon)
+
+Hover state: subtle bg highlight #1E293B
+
+Bottom section:
+- Horizontal divider line
+- User avatar circle with "A" initial, name "Abdulhamid", 
+  role "ML Engineer" in text-secondary
+- Dark/Light mode toggle switch
+
+=== SCREEN 2: DASHBOARD OVERVIEW ===
+
+Content area (to the right of sidebar).
+
+Top bar:
+- "Dashboard" page title (H1) on left
+- Rounded search bar in center with magnifying glass icon, 
+  placeholder "Search experiments, models..."
+- Notification bell icon (with red dot) and user avatar on right
+
+Row 1 - 4 KPI cards in a row, equal width, gap 16px:
+Card 1: Blue icon circle with flask icon. Label "Active Experiments". 
+  Value "24". Trend: green up arrow "+3 this week"
+Card 2: Indigo icon circle with package icon. Label "Registered Models". 
+  Value "18". Trend: green up arrow "+2"
+Card 3: Green icon circle with rocket icon. Label "In Production". 
+  Value "7". No trend.
+Card 4: Amber icon circle with clock icon. Label "Pending Approvals". 
+  Value "3". Red dot indicator.
+
+Row 2 - Two columns with 16px gap:
+
+Left column (60% width) - Card titled "Recent Experiment Runs":
+- Data table inside the card
+- Columns: Run ID (monospace), Experiment, Model, Accuracy, 
+  F1 Score, Duration, Status
+- 6 rows of realistic data:
+  Row 1: #a3f2... | sentiment-bert | BERT-base | 0.943 | 0.921 | 
+    12m 34s | green "Completed" badge
+  Row 2: #b7e1... | fraud-detect | XGBoost | 0.891 | 0.876 | 
+    8m 12s | blue pulsing "Running" badge
+  Row 3: #c9d4... | image-class | ResNet-50 | 0.912 | 0.898 | 
+    45m 02s | green "Completed" badge
+  Row 4: #d1a8... | recommend-v2 | Neural CF | 0.867 | 0.845 | 
+    1h 23m | red "Failed" badge
+  Row 5: #e5f3... | text-summ | T5-small | 0.856 | 0.834 | 
+    23m 45s | green "Completed" badge
+  Row 6: #f2b7... | ner-model | SpaCy-lg | 0.924 | 0.911 | 
+    5m 18s | green "Completed" badge
+- Hoverable rows with subtle highlight
+- "View All Experiments" link at bottom right in indigo text
+
+Right column (40% width) - Card titled "Model Stage Distribution":
+- Donut chart in center:
+  Development: 12 (blue #3B82F6)
+  Staging: 4 (amber #F59E0B)
+  Production: 7 (green #10B981)
+  Archived: 3 (gray #64748B)
+- Total "26" displayed in center of donut
+- Color legend below with dots and labels
+- Subtle animation feel
+
+Row 3 - Full width card titled "Activity Feed":
+- Vertical timeline with line on left
+- 5 activity items:
+  1. Green dot: "Model sentiment-v3.2 promoted to Production" 
+     - "by Sarah Chen" - "30 min ago"
+  2. Blue dot: "Experiment text-classification completed 12 runs" 
+     - "8 runs passed threshold" - "2 hours ago"
+  3. Amber dot: "Model fraud-detector-v2.1 moved to Staging" 
+     - "awaiting approval" - "5 hours ago"
+  4. Indigo dot: "New experiment image-segmentation created" 
+     - "by Abdulhamid" - "1 day ago"
+  5. Red dot: "Model recommend-v1.3 failed validation tests" 
+     - "2 of 5 tests failed" - "1 day ago"
+- Each item has icon, description, secondary info, and 
+  timestamp on the right
+
+=== SCREEN 3: EXPERIMENTS PAGE ===
+
+Top section:
+- "Experiments" (H1) with count badge "(24 active)" 
+  in text-secondary
+- "New Experiment" button (indigo primary) on the right 
+  with plus icon
+
+Filter bar below (inside a subtle surface card):
+- Dropdown: "All Projects" with chevron
+- Date range picker: "Last 30 days"
+- Multi-select dropdown: "All Statuses"
+- Search input: "Search by name, tag, author..."
+- Active filter chips below: "NLP" (removable x), 
+  "Last 30 days" (removable x)
+
+Main table card:
+Columns: chevron | Experiment Name | Total Runs | Best Accuracy | 
+  Best F1 | Framework | Last Run | Status
+
+8 rows:
+1. > | sentiment-analysis-bert | 24 runs | 0.943 | 0.921 | 
+   PyTorch badge | 2h ago | Active (green)
+2. > | fraud-detection-xgboost | 18 runs | 0.891 | 0.876 | 
+   sklearn badge | 5h ago | Active (green)
+3. > | image-classifier-resnet50 | 32 runs | 0.912 | 0.898 | 
+   PyTorch badge | 1d ago | Active (green)
+4. > | recommendation-engine-v2 | 15 runs | 0.867 | 0.845 | 
+   TensorFlow badge | 1d ago | Active (green)
+5. > | text-summarizer-t5 | 12 runs | 0.856 | 0.834 | 
+   PyTorch badge | 2d ago | Paused (amber)
+6. > | ner-spacy-lg | 8 runs | 0.924 | 0.911 | 
+   sklearn badge | 3d ago | Active (green)
+7. > | speech-to-text-whisper | 21 runs | 0.897 | 0.882 | 
+   PyTorch badge | 4d ago | Completed (blue)
+8. > | anomaly-detector-v3 | 6 runs | 0.834 | 0.812 | 
+   sklearn badge | 5d ago | Active (green)
+
+Row 2 is EXPANDED showing:
+- Nested mini-table: top 3 runs with Run ID, Accuracy, F1, 
+  Duration, Date columns
+- Small sparkline chart showing accuracy trend over runs
+- Tags: "Fintech", "XGBoost", "production-candidate"
+- Quick action buttons: "Compare Runs" (outlined), 
+  "Register Best Model" (indigo small)
+
+Sortable column headers with sort arrow icons.
+Pagination at bottom: "Showing 1-8 of 24" with 
+  left/right arrow buttons and page numbers.
+
+=== SCREEN 4: MODEL REGISTRY (KANBAN VIEW) ===
+
+Top section:
+- "Model Registry" (H1)
+- Pill toggle: "Kanban View" (active, filled) | "Table View" (inactive)
+- Search bar on the right
+
+Three kanban columns with 16px gap:
+
+Column 1 - "Development" header with blue left border accent:
+- Count badge: "12 models"
+- 3 model cards stacked:
+
+  Card A:
+  - Left blue border strip
+  - "sentiment-bert-v3.4" (bold)
+  - "PyTorch" orange badge
+  - Metrics row: Accuracy 0.891 | F1 0.876
+  - "Updated 2 hours ago" in text-secondary
+  - Author: small avatar + "Abdulhamid"
+  - Drag handle dots (top right)
+  - Button: "Promote to Staging" (small outlined blue)
+
+  Card B:
+  - "anomaly-detector-v3.1"
+  - "sklearn" blue badge
+  - Accuracy 0.834 | F1 0.812
+  - "Updated 1 day ago"
+  - Author: "James W."
+
+  Card C:
+  - "speech-whisper-v2.0"
+  - "PyTorch" orange badge
+  - Accuracy 0.897 | F1 0.882
+  - "Updated 3 days ago"
+  - Author: "Sarah C."
+
+Column 2 - "Staging" header with amber left border accent:
+- Count badge: "4 models"
+- 2 model cards:
+
+  Card D:
+  - Left amber border strip
+  - "fraud-detector-v2.1"
+  - "XGBoost" green badge
+  - Accuracy 0.891 | F1 0.876
+  - Progress bar: "Validation: 4/5 passed" (80% filled amber)
+  - Button: "Request Production Approval" (small outlined amber)
+  
+  Card E:
+  - "recommend-engine-v2.3"
+  - "TensorFlow" yellow badge
+  - Accuracy 0.867 | F1 0.845
+  - Progress bar: "Validation: 5/5 passed" (100% filled green)
+  - Button: "Request Production Approval"
+
+Column 3 - "Production" header with green left border accent:
+- Count badge: "7 models"
+- 2 model cards:
+
+  Card F:
+  - Left green border strip
+  - "sentiment-bert-v3.2"
+  - "PyTorch" orange badge
+  - Accuracy 0.943 | F1 0.921
+  - "Serving since: Jan 15, 2026" in green text
+  - "Requests today: 12,430" with small bar chart icon
+  - "99.7% uptime" green badge
+  - Button: "Archive" (small ghost danger red)
+
+  Card G:
+  - "image-classifier-v4.0"
+  - "PyTorch" badge
+  - Accuracy 0.912 | F1 0.898
+  - "Serving since: Feb 3, 2026"
+  - "Requests today: 8,291"
+  - "99.9% uptime" green badge
+
+=== SCREEN 5: MODEL COMPARISON PAGE ===
+
+Top section:
+- "Model Comparison" (H1)
+- Two dropdown selectors side by side:
+  Left: "Model A:" dropdown showing "sentiment-bert-v3.2 (Production)"
+  Right: "Model B:" dropdown showing "sentiment-bert-v3.4 (Development)"
+- "Generate Report" indigo button
+- "Export PDF" secondary outlined button with download icon
+
+Section 1 - Card titled "Performance Metrics":
+- Grouped bar chart comparing both models:
+  Metrics on X axis: Accuracy, Precision, Recall, F1, AUC-ROC
+  Model A bars in indigo, Model B bars in cyan
+  Values displayed on top of each bar
+- Delta row below the chart in a subtle surface:
+  Accuracy: "+2.3%" green | Precision: "+1.8%" green | 
+  Recall: "-0.5%" red | F1: "+1.2%" green | AUC-ROC: "+0.8%" green
+
+Section 2 - Card titled "Training Configuration Diff":
+- Two-column layout like a code diff viewer:
+  Left header: "Model A (v3.2)" | Right header: "Model B (v3.4)"
+  
+  Rows:
+  learning_rate: 0.001 | 0.0005 (amber highlight both sides)
+  epochs: 50 | 75 (amber highlight)
+  batch_size: 32 | 32 (no highlight, matching)
+  optimizer: Adam | AdamW (amber highlight)
+  dropout: 0.3 | 0.3 (no highlight)
+  dataset_version: v2.1 | v2.3 (amber highlight)
+  train_samples: 45,000 | 52,000 (amber highlight)
+
+  Changed rows have subtle amber background.
+  Unchanged rows have no highlight.
+
+Section 3 - Card titled "Training Loss Curves":
+- Line chart:
+  X axis: Epochs (0 to 75)
+  Y axis: Loss (0 to 2.0)
+  Line 1: Model A in indigo (stops at epoch 50)
+  Line 2: Model B in cyan (goes to epoch 75)
+  Both lines curve downward
+  Legend in top right
+  Grid lines very subtle
+
+Section 4 - Card titled "Recommendation":
+- Green surface box with green left border:
+  Checkmark icon
+  "Model B (v3.4) shows +2.3% accuracy improvement and +1.2% F1 
+  improvement over the current production model, with a larger 
+  training dataset (v2.3)."
+  Badge: "Recommended for Staging Promotion" in green
+
+=== SCREEN 6: APPROVALS PAGE ===
+
+Top section:
+- "Approval Queue" (H1)
+- Tab bar: "Pending (3)" (active, indigo underline) | 
+  "Approved" | "Rejected" | "All"
+
+3 approval cards stacked vertically with 12px gap:
+
+Card 1 (most urgent):
+- Subtle amber left border
+- Top row: "fraud-detector-v2.1" (bold, large) on left. 
+  "Staging → Production" with right arrow icon on right 
+  in an amber pill badge
+- Info row: 
+  Avatar + "Requested by Sarah Chen" | 
+  Clock icon + "2 hours ago" | 
+  Branch icon + "commit #a3f2b7c"
+- Metrics row in a subtle inner surface:
+  "Accuracy: 94.2%" | "F1: 0.91" | "Latency: 45ms" | 
+  "AUC: 0.96"
+- Comparison note: 
+  "vs current production: +1.8% accuracy, -12ms latency, 
+  +0.02 AUC" in green text
+- Comment input: rounded input with placeholder 
+  "Add review comment..." and send icon
+- Action buttons on right: 
+  "Approve" (green filled button with check icon) 
+  "Reject" (red outlined button with x icon)
+
+Card 2:
+- "recommendation-v4.0"
+- "Staging → Production" amber badge
+- "Requested by James Wilson" | "5 hours ago"
+- Accuracy: 88.7% | F1: 0.85 | Latency: 62ms
+- "vs current production: +0.9% accuracy, +8ms latency"
+  (latency in red since it's worse)
+
+Card 3:
+- "text-summarizer-v1.2"
+- "Development → Staging" blue badge
+- "Requested by Abdulhamid" | "1 day ago"
+- Accuracy: 85.6% | F1: 0.83
+- Small green badge: "Auto-approval eligible"
+
+Below cards - "Recent Decisions" section:
+- Compact table:
+  Columns: Model | Transition | Decision | Reviewer | Date
+  Row 1: ner-spacy-v2.0 | Staging→Prod | green "Approved" | 
+    Sarah C. | Feb 28
+  Row 2: chatbot-v1.3 | Staging→Prod | red "Rejected" | 
+    James W. | Feb 27
+  Row 3: image-class-v3.9 | Dev→Staging | green "Auto-Approved" | 
+    System | Feb 26
+
+=== SCREEN 7: SETTINGS PAGE ===
+
+Top: "Settings" (H1)
+
+Card 1 - "MLflow Connection":
+- Input: "Tracking URI" with value "http://localhost:5000"
+- Input: "Artifact Store" with value "./mlruns"
+- Input: "Backend Store" with value "sqlite:///mlflow.db"
+- "Test Connection" outlined button | "Save" indigo button
+- Green success badge: "Connected"
+
+Card 2 - "Notifications":
+- Toggle rows:
+  "Email on approval requests" - toggle ON
+  "Email on model promotion" - toggle ON
+  "Slack notifications" - toggle OFF
+  "Weekly summary report" - toggle ON
+
+Card 3 - "Team Members":
+- List of 3 members:
+  Avatar + "Abdulhamid" + "Admin" badge + "ml-engineer@email.com"
+  Avatar + "Sarah Chen" + "Reviewer" badge
+  Avatar + "James Wilson" + "Reviewer" badge
+- "Invite Member" button at bottom
+
+=== GENERAL STYLE NOTES ===
+
+Everything should feel premium, modern 2026 aesthetic.
+Glassmorphism on all cards. Subtle hover animations.
+Smooth transitions between states. Clean whitespace.
+No clutter. Professional and sleek.
+Dark theme throughout. High contrast text on dark surfaces.
+Consistent 12px rounded corners on cards.
+Consistent 16px gaps between cards.
+All icons should be outlined Lucide style.
